@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلل وقت الرواد | Mustafa ElSiddig</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@700&display=swap');
+        
+        body {
+            background-color: #050505;
+            font-family: 'Cairo', sans-serif;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .tech-font { font-family: 'Orbitron', sans-serif; }
+
+        .app-container {
+            background: linear-gradient(180deg, #111111 0%, #0a0a0a 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(16, 185, 129, 0.05);
+        }
+
+        .input-glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .input-glass:focus-within {
+            border-color: #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .input-glass input {
+            background: transparent;
+            color: #10b981;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            width: 80px;
+            text-align: center;
+            outline: none;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2310b981%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: left 0.5rem top 50%;
+            background-size: 0.65rem auto;
+            cursor: pointer;
+        }
+
+        .select-currency option {
+            background-color: #111;
+            color: white;
+        }
+
+        .result-glow {
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+        
+        .solution-glow {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .brand-badge {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+            border-right: 2px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container w-full max-w-md rounded-3xl p-6 md:p-8 relative overflow-hidden">
+        
+        <!-- Brand Header -->
+        <div class="brand-badge absolute top-4 right-0 pl-4 pr-2 py-1 flex items-center gap-2">
+            <img src="https://raw.githubusercontent.com/MustafaElSiddig/Assets/main/photo.jpg" 
+                 onerror="this.src='https://i.ibb.co/vzYyXPr/mustafa.webp'" class="w-6 h-6 rounded-full border border-emerald-500" alt="Mustafa">
+            <span class="tech-font text-[10px] text-emerald-500 tracking-widest">MUSTAFA ELSIDDIG</span>
+        </div>
+
+        <div class="mt-10 mb-8 text-center">
+            <h1 class="text-2xl font-black mb-2">محلل "نزيف الوقت" للرواد</h1>
+            <p class="text-zinc-400 text-xs">احسب تكلفة المهام اليدوية في مشروعك</p>
+        </div>
+
+        <!-- Inputs Section -->
+        <div class="space-y-4 mb-8">
+            <!-- Input 1 -->
+            <div class="input-glass rounded-2xl p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">الرد على العملاء</p>
+                        <p class="text-[10px] text-zinc-500">ساعات أسبوعياً</p>
+                    </div>
+                </div>
+                <input type="number" id="hoursChat" value="10" min="0" max="100">
+            </div>
+
+            <!-- Input 2 -->
+            <div class="input-glass rounded-2xl p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-500">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">إدخال البيانات والتقارير</p>
+                        <p class="text-[10px] text-zinc-500">ساعات أسبوعياً</p>
+                    </div>
+                </div>
+                <input type="number" id="hoursData" value="8" min="0" max="100">
+            </div>
+            
+            <!-- Input 3: Value & Currency -->
+            <div class="input-glass rounded-2xl p-4 flex justify-between items-center border-emerald-500/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-emerald-400 mb-1">قيمة ساعة عملك</p>
+                        <select id="currencySelect" class="select-currency bg-transparent text-[11px] text-emerald-500 font-bold outline-none border border-emerald-500/30 rounded px-2 py-1 w-full pl-6">
+                            <option value="ج.س">جنيه سوداني (SDG)</option>
+                            <option value="ج.م">جنيه مصري (EGP)</option>
+                            <option value="$" selected>دولار أمريكي (USD)</option>
+                            <option value="ر.س">ريال سعودي (SAR)</option>
+                        </select>
+                    </div>
+                </div>
+                <input type="number" id="hourlyRate" value="20" min="1" class="text-emerald-400">
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <button onclick="analyzeTime()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 border border-zinc-700 active:scale-95 mb-8 shadow-lg shadow-emerald-500/10">
+            <i class="fa-solid fa-microchip text-emerald-500"></i> تحليل نزيف الوقت
+        </button>
+
+        <!-- Results Section (Hidden initially or shows default) -->
+        <div id="resultsArea" class="bg-black/50 rounded-2xl p-6 border border-red-500/20 text-center transition-all duration-500">
+            <p class="text-[10px] text-zinc-400 uppercase tracking-widest mb-2">أنت تخسر سنوياً حوالي:</p>
+            <div class="text-3xl tech-font font-black text-red-500 result-glow mb-4" id="lossAmount" dir="ltr">-18,720 $</div>
+            
+            <div class="h-px w-full bg-white/5 my-4"></div>
+            
+            <p class="text-[10px] text-zinc-400 uppercase tracking-widest mb-2">الحل مع أنظمة FLEX (80% أتمتة):</p>
+            <div class="text-2xl tech-font font-black text-emerald-500 solution-glow" id="savedAmount" dir="ltr">+14,976 $</div>
+            <p class="text-[9px] text-emerald-500/70 mt-1">توفير سنوي + تفرغ للابتكار وتنظيم الفعاليات</p>
+        </div>
+
+    </div>
+
+    <script>
+        function analyzeTime() {
+            const hChat = parseInt(document.getElementById('hoursChat').value) || 0;
+            const hData = parseInt(document.getElementById('hoursData').value) || 0;
+            const rate = parseInt(document.getElementById('hourlyRate').value) || 0;
+            const currency = document.getElementById('currencySelect').value;
+            
+            const totalWeeklyHours = hChat + hData;
+            
+            // حساب الخسارة السنوية (52 أسبوع)
+            const annualLoss = totalWeeklyHours * 52 * rate;
+            
+            // حساب التوفير بعد أتمتة 80% من المهام
+            const annualSaved = annualLoss * 0.8;
+            
+            // تأثير حركي بسيط
+            const resultsArea = document.getElementById('resultsArea');
+            resultsArea.style.opacity = '0.5';
+            resultsArea.style.transform = 'scale(0.98)';
+            
+            setTimeout(() => {
+                // دمج الرقم مع العملة المختارة
+                document.getElementById('lossAmount').innerText = '-' + annualLoss.toLocaleString() + ' ' + currency;
+                document.getElementById('savedAmount').innerText = '+' + annualSaved.toLocaleString() + ' ' + currency;
+                
+                resultsArea.style.opacity = '1';
+                resultsArea.style.transform = 'scale(1)';
+                
+                // تغيير لون الإطار حسب النتيجة
+                if(annualLoss > 0) {
+                    resultsArea.style.borderColor = 'rgba(16, 185, 129, 0.3)'; // أخضر
+                }
+            }, 300);
+        }
+        
+        // تشغيل مبدئي لعرض القيم بالعملة الافتراضية
+        analyzeTime();
+    </script>
+</body>
+</html>
+
